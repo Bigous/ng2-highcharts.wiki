@@ -1,0 +1,127 @@
+## Starting a new project
+
+First of all, make sure you have `angular-cli` installed globally:
+```bash
+npm install -g angular-cli
+```
+
+The version used to test this wiki are:
+```
+angular-cli: 1.0.0-beta-19-3
+node: 6.9.0
+os: win32 x64
+ng2-highcharts: 0.6.2
+```
+
+1. Create a new project: `ng new my-chart-app`
+2. Enter the directory you've created: `cd my-chart-app`
+3. Test the project: `ng serve`
+4. Open the browser at `http://localhost:4200`
+
+At this point you should see the message `apps works!!!`
+
+## Depends on the ng2-library
+
+5. At the console, add the libraries you need:
+```bash
+npm install --save highcharts@4.x.x ng2-highcharts@0.6.x
+npm install --save-dev @types/highcharts
+```
+6. Setup the scrip references inside `angular-cli.json`
+```javascript
+{
+   //...
+   "apps": [
+      //...
+      "scripts": [
+        "../node_modules/highcharts/highcharts.js"
+      ],
+      //...
+   ],
+   //...
+}
+```
+
+## Using the library
+
+7. Insert the dependency at `app.module.ts`:
+```typescript
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { HttpModule } from '@angular/http';
+import { Ng2HighchartsModule } from 'ng2-highcharts';
+
+import { AppComponent } from './app.component';
+
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    FormsModule,
+    HttpModule,
+    Ng2HighchartsModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+```
+
+8. Insert the element into the view inside `app.component.html`:
+```html
+<h1>
+  {{title}}
+</h1>
+<div [ng2-highcharts]="chartOptions"></div>
+```
+
+9. Insert the `chartOptions` into `app.component.ts`:
+```typescript
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'app works!';
+  chartOptions = {
+    chart: {
+      type: 'column'
+    },
+    xAxis: {
+      categories: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    },
+    series: [
+      {
+        name: 'NC',
+        data: [7057, 6858, 6643, 6570, 6115, 107, 31, 635, 203, 2, 2]
+      }, {
+        name: 'OK',
+        data: [54047, 52484, 50591, 49479, 46677, 33, 156, 947, 408, 6, 2]
+      }, {
+        name: 'KO',
+        data: [11388, 11115, 10742, 10757, 10290, 973, 914, 4054, 732, 34, 2]
+      }, {
+        name: 'VALID',
+        data: [8836, 8509, 8255, 7760, 7621, 973, 914, 4054, 732, 34, 2]
+      }, {
+        name: 'CHECK',
+        data: [115, 162, 150, 187, 172, 973, 914, 4054, 732, 34, 2]
+      }, {
+        name: 'COR',
+        data: [12566, 12116, 11446, 10749, 10439, 973, 914, 4054, 732, 34, 2]
+      }
+    ]
+  };
+}
+```
+
+## Result
+
+In the browser you should see the phase: `app works!` and a column chart just below it.
+
