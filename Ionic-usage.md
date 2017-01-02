@@ -1,5 +1,7 @@
 # Start a new project
 
+(Works only with Ionic vBeta.11 and ng2-highcharts v0.3.5)
+
 1. install the ionic CLI and typings CLI to global npm: `npm i -g ionic typings`;
 2. Start a sample project: `ionic start myApp blank --v2`; 
 3. Enter the project directory: `cd myApp`;
