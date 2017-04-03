@@ -1,26 +1,26 @@
 # Start a new project
 
-(Works only with Ionic vBeta.11 and ng2-highcharts v0.3.5)
+(Tested with ionic v2.2.2 and ng2-highcharts v0.6.x)
 
-1. install the ionic CLI and typings CLI to global npm: `npm i -g ionic typings`;
-2. Start a sample project: `ionic start myApp blank --v2`; 
+1. install the ionic CLI and typings CLI to global npm: `npm i -g ionic`;
+2. Start a sample project: `ionic start myApp --v2`; 
 3. Enter the project directory: `cd myApp`;
-4. Install ng2-highcharts (which will install highcharts too): `npm install ng2-highcharts --save`;
-5. Add typings for highcharts: `typings install dt~highcharts --global --save`.
+4. Install ng2-highcharts (which will install highcharts too): `npm install ng2-highcharts@0.6.x --save`;
 
 # Editing the project
 
-1. Import the following code into app/pages/home/home.ts:
+1. Import the following code into src/pages/home/home.ts:
 ```typescript
 import { Component } from '@angular/core';
+
 import { NavController } from 'ionic-angular';
-import { Ng2Highcharts } from 'ng2-highcharts';
+
 @Component({
-  templateUrl: 'build/pages/home/home.html',
-  directives: [Ng2Highcharts]
+  selector: 'page-home',
+  templateUrl: 'home.html'
 })
 export class HomePage {
-  private chartData = {
+  chartData = {
     chart: {
       type: 'column'
     },
@@ -52,25 +52,60 @@ export class HomePage {
   constructor(public navCtrl: NavController) {
 
   }
+
 }
+
 ```
 
-2. Add chart to app/pages/home/home.html
+2. Add chart to src/pages/home/home.html
 ```html
 <ion-header>
   <ion-navbar>
-    <ion-title>
-      Ionic Blank
-    </ion-title>
+    <ion-title>Home</ion-title>
   </ion-navbar>
 </ion-header>
 
 <ion-content padding>
   <div [ng2-highcharts]="chartData"></div>
 </ion-content>
+
 ```
 
-3. The hack step. Add the following 2 lines to top of app/app.ts so ionic can embed highcharts correctly to your bundle:
+3. Add the `Ng2HighchartsModule` dependency to your project editing `app.module.ts`:
+```typescript
+//...
+import { Ng2HighchartsModule } from 'ng2-highcharts';
+
+@NgModule({
+  declarations: [
+    MyApp,
+    AboutPage,
+    ContactPage,
+    HomePage,
+    TabsPage
+  ],
+  imports: [
+    IonicModule.forRoot(MyApp),
+    Ng2HighchartsModule
+  ],
+  bootstrap: [IonicApp],
+  entryComponents: [
+    MyApp,
+    AboutPage,
+    ContactPage,
+    HomePage,
+    TabsPage
+  ],
+  providers: [
+    StatusBar,
+    SplashScreen,
+    {provide: ErrorHandler, useClass: IonicErrorHandler}
+  ]
+})
+export class AppModule {}
+```
+
+4. The hack step. Add the following 2 lines to top of src/app/main.ts so ionic can embed highcharts correctly to your bundle:
 ```typescript
 import * as HC from 'highcharts';
 window['Highcharts'] = HC;
