@@ -22,9 +22,9 @@ At this point you should see the message `apps works!!!`
 
 ## Depends on the ng2-library
 
-5. At the console, add the libraries you need:
+5. At the console, add the libraries you need (if you are using Angular v2.x.x, use ng2-highcharts v0.6.x, if you are using Angular v4.x.x, use ng2-highcharts v1.x.x):
 ```bash
-npm install --save highcharts@4.x.x ng2-highcharts@0.6.x
+npm install --save highcharts@4.x.x ng2-highcharts
 npm install --save-dev @types/highcharts
 ```
 6. Setup the scrip references inside `angular-cli.json`
