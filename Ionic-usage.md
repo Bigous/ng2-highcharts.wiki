@@ -5,7 +5,7 @@
 1. install the ionic CLI and typings CLI to global npm: `npm i -g ionic`;
 2. Start a sample project: `ionic start myApp --v2`; 
 3. Enter the project directory: `cd myApp`;
-4. Install ng2-highcharts (which will install highcharts too): `npm install ng2-highcharts@0.6.x --save`;
+4. Install ng2-highcharts and highcharts: `npm install ng2-highcharts@0.6.x highcharts@4.x.x --save`;
 
 # Editing the project
 
