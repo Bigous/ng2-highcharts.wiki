@@ -111,4 +111,4 @@ import * as HC from 'highcharts';
 window['Highcharts'] = HC;
 ```
 
-4. Run `ionic serve`, open a browser and go to `http://localhost:8000`.
+5. Run `ionic serve`, open a browser and go to `http://localhost:8000`.
