@@ -43,7 +43,7 @@ ng2-highcharts: ^1.1.1
 
 At this point you should see the message `apps works!!!`
 
-## Depends on the ng2-library
+## Adding the dependencies to ng2-highcharts and its peer dependencies
 
 5. At the console, add the libraries you need (if you are using Angular v2.x.x, use ng2-highcharts v0.6.x, if you are using Angular v4.x.x or v5.x.x, use ng2-highcharts v1.x.x):
 ```bash
