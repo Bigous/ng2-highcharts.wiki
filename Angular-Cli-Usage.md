@@ -65,7 +65,7 @@ npm install --save-dev @types/highcharts@^5.0.0
 }
 ```
 
-## Using the library
+## Using `ng2-highcharts`
 
 7. Insert the dependency at `app.module.ts`:
 ```typescript
