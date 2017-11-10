@@ -7,10 +7,33 @@ npm install -g angular-cli
 
 The version used to test this wiki are:
 ```
-angular-cli: 1.0.0-beta-19-3
-node: 6.9.0
-os: win32 x64
-ng2-highcharts: 0.6.2
+    _                      _                 ____ _     ___
+   / \   _ __   __ _ _   _| | __ _ _ __     / ___| |   |_ _|
+  / △ \ | '_ \ / _` | | | | |/ _` | '__|   | |   | |    | |
+ / ___ \| | | | (_| | |_| | | (_| | |      | |___| |___ | |
+/_/   \_\_| |_|\__, |\__,_|_|\__,_|_|       \____|_____|___|
+               |___/
+
+Angular CLI: 1.5.0
+Node: 8.7.0
+OS: win32 x64
+Angular: 5.0.1
+... animations, common, compiler, compiler-cli, core, forms
+... http, language-service, platform-browser
+... platform-browser-dynamic, router
+
+@angular/cli: 1.5.0
+@angular-devkit/build-optimizer: 0.0.32
+@angular-devkit/core: 0.0.20
+@angular-devkit/schematics: 0.0.35
+@ngtools/json-schema: 1.1.0
+@ngtools/webpack: 1.8.0
+@schematics/angular: 0.1.2
+typescript: 2.4.2
+webpack: 3.8.1
+highcharts: ^6.0.2
+ng2-highcharts: ^1.1.1
+@types/highcharts: ^5.0.11
 ```
 
 1. Create a new project: `ng new my-chart-app`
@@ -22,10 +45,10 @@ At this point you should see the message `apps works!!!`
 
 ## Depends on the ng2-library
 
-5. At the console, add the libraries you need (if you are using Angular v2.x.x, use ng2-highcharts v0.6.x, if you are using Angular v4.x.x, use ng2-highcharts v1.x.x):
+5. At the console, add the libraries you need (if you are using Angular v2.x.x, use ng2-highcharts v0.6.x, if you are using Angular v4.x.x or v5.x.x, use ng2-highcharts v1.x.x):
 ```bash
-npm install --save highcharts@4.x.x ng2-highcharts
-npm install --save-dev @types/highcharts
+npm install --save highcharts@6.x.x ng2-highcharts@1.x.x
+npm install --save-dev @types/highcharts@^5.0.0
 ```
 6. Setup the scrip references inside `angular-cli.json`
 ```javascript
@@ -48,11 +71,12 @@ npm install --save-dev @types/highcharts
 ```typescript
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { HttpModule } from '@angular/http';
+
 import { Ng2HighchartsModule } from 'ng2-highcharts';
 
+
 import { AppComponent } from './app.component';
+
 
 @NgModule({
   declarations: [
@@ -60,8 +84,6 @@ import { AppComponent } from './app.component';
   ],
   imports: [
     BrowserModule,
-    FormsModule,
-    HttpModule,
     Ng2HighchartsModule
   ],
   providers: [],
@@ -72,10 +94,11 @@ export class AppModule { }
 
 8. Insert the element into the view inside `app.component.html`:
 ```html
-<h1>
-  {{title}}
-</h1>
-<div [ng2-highcharts]="chartOptions"></div>
+<div style="text-align:center">
+  <H1>NG2-Highcharts with Highcharts</H1>
+  <div [ng2-highcharts]="chartOptions"></div>
+</div>
+
 ```
 
 9. Insert the `chartOptions` into `app.component.ts`:
@@ -88,7 +111,6 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'app works!';
   chartOptions = {
     chart: {
       type: 'column'
@@ -100,19 +122,24 @@ export class AppComponent {
       {
         name: 'NC',
         data: [7057, 6858, 6643, 6570, 6115, 107, 31, 635, 203, 2, 2]
-      }, {
+      },
+      {
         name: 'OK',
         data: [54047, 52484, 50591, 49479, 46677, 33, 156, 947, 408, 6, 2]
-      }, {
+      },
+      {
         name: 'KO',
         data: [11388, 11115, 10742, 10757, 10290, 973, 914, 4054, 732, 34, 2]
-      }, {
+      },
+      {
         name: 'VALID',
         data: [8836, 8509, 8255, 7760, 7621, 973, 914, 4054, 732, 34, 2]
-      }, {
+      },
+      {
         name: 'CHECK',
         data: [115, 162, 150, 187, 172, 973, 914, 4054, 732, 34, 2]
-      }, {
+      },
+      {
         name: 'COR',
         data: [12566, 12116, 11446, 10749, 10439, 973, 914, 4054, 732, 34, 2]
       }
@@ -123,5 +150,6 @@ export class AppComponent {
 
 ## Result
 
-In the browser you should see the phase: `app works!` and a column chart just below it.
+In the browser you should see: `NG2-Highcharts with Highcharts` and a column chart just below it.
 
+![image](https://user-images.githubusercontent.com/6886560/32661664-eea51e12-c60e-11e7-8e6d-4439d8df7be5.png)
