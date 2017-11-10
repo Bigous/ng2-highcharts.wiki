@@ -5,7 +5,7 @@ First of all, make sure you have `angular-cli` installed globally:
 npm install -g angular-cli
 ```
 
-The version used to test this wiki are:
+The versions used to test this wiki are:
 ```
     _                      _                 ____ _     ___
    / \   _ __   __ _ _   _| | __ _ _ __     / ___| |   |_ _|
