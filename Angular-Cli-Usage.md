@@ -50,7 +50,7 @@ At this point you should see the message `apps works!!!`
 npm install --save highcharts@6.x.x ng2-highcharts@1.x.x
 npm install --save-dev @types/highcharts@^5.0.0
 ```
-6. Setup the scrip references inside `angular-cli.json`
+6. Change the build script to reference `highcharts` at `.angular-cli.json`
 ```javascript
 {
    //...
